@@ -1,5 +1,6 @@
 # QA_54_PhonebookPython
 Web testing
+
 A training project focused on automated testing for the website "Phonebook".
 
 Project objective: To practice on how to create, execute, and maintain automated UI tests using Python.

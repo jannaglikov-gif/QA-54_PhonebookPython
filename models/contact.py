@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 
 # class Contact:
-#     def __init__(self, name, last_name, phone, email,address, description):
+#     def __init__(self, name, last_name, phone, email, address, description):
 #         self.name = name
 #         self.last_name = last_name
 #         self.phone = phone

@@ -1,7 +1,7 @@
 import logging
 import uuid
-
 from pages.registration_page import RegistrationPage
+
 logger = logging.getLogger(__name__)
 
 
@@ -12,8 +12,8 @@ INVALID_PASSWORD = "Manuel12345"
 INVALID_PASSWORD_EMAIL = f"manuel_{uuid.uuid4().hex[:8]}@gmail.com"
 
 
-def test_valid_login_success(driver):
-    logger.info("Starting test_valid_login_success")
+def test_valid_registration_success(driver):
+    logger.info("Starting test_valid_registration_success")
 
     registration_page = RegistrationPage(driver)
     registration_page.open_registration_page()
@@ -42,7 +42,7 @@ def test_registration_with_invalid_password(driver):
 
     registration_page = RegistrationPage(driver)
     registration_page.open_registration_page()
-    registration_page.fill_email_field(VALID_EMAIL)
+    registration_page.fill_email_field(INVALID_PASSWORD_EMAIL)
     registration_page.fill_password_field(INVALID_PASSWORD)
     registration_page.click_on_registration_button()
 
@@ -50,8 +50,8 @@ def test_registration_with_invalid_password(driver):
     registration_page.accept_alert()
     logger.info("Registration rejected: invalid password")
 
-def test_registration_existed_user(driver):
-    logger.info("Starting test_registration_existed_user")
+def test_registration_existing_user(driver):
+    logger.info("Starting test_registration_existing_user")
 
     registration_page = RegistrationPage(driver)
     registration_page.open_registration_page()

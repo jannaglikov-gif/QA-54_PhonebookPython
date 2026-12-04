@@ -1,10 +1,10 @@
 import uuid
 import logging
-
 from models.user import User
 from pages.registration_page import RegistrationPage
 
 logger = logging.getLogger(__name__)
+
 
 def test_registration_success(driver):
     registration_page = RegistrationPage(driver)
@@ -54,7 +54,7 @@ def test_registration_with_wrong_password(driver):
     registration_page.accept_alert()
 
 
-def test_registration_with_already_existed(driver):
+def test_registration_with_existing_user(driver):
     registration_page = RegistrationPage(driver)
 
     user = User(

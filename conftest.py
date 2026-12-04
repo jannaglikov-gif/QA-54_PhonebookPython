@@ -27,7 +27,7 @@ def pytest_addoption(parser):
     action="store",
     default="chrome",
     choices=["chrome", "firefox"],
-    help="browser to run tests on Chrome of Firefox"
+    help="Browser to run tests on: Chrome or Firefox"
     )
 
 @pytest.fixture

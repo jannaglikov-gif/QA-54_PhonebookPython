@@ -1,12 +1,11 @@
 import logging
-import time
-
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.wait import WebDriverWait
 from pages.base_page import BasePage
 
 logger = logging.getLogger(__name__)
+
 
 class ContactsPage(BasePage):
     CONTACTS_LINK = (By.CSS_SELECTOR, "[href='/contacts']")
@@ -53,14 +52,14 @@ class ContactsPage(BasePage):
         return By.XPATH, f"//h3[contains(text(), '{phone}')]"
 
     def open_edit_mode(self):
-        logger.info(f"Opening edit mode")
+        logger.info("Opening edit mode")
         self.click(self.BUTTON_EDIT)
 
-    def set_edit_mode(self,locator,value):
-        self.fill(locator,value)
+    def set_edit_mode(self, locator, value):
+        self.fill(locator, value)
 
     def submit_edit(self):
-        logger.info(f"Submitting edit mode")
+        logger.info("Submitting edit mode")
         self.click(self.EDIT_SAVE_BUTTON)
         # time.sleep(1)
         WebDriverWait(self.driver, 5).until(
@@ -79,7 +78,7 @@ class ContactsPage(BasePage):
         return card.text.split()[3]
 
     def remove_current_contact(self):
-        logger.info(f"Removing current contact")
+        logger.info("Removing current contact")
         self.click(self.BUTTON_REMOVE)
         # time.sleep(1)
         WebDriverWait(self.driver, 5).until(

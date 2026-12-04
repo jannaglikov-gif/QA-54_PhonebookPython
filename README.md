@@ -1,15 +1,23 @@
-# QA_54_PhonebookPython
-Web testing
+# QA-54_PhonebookPython
 
-A training project focused on automated testing for the website "Phonebook".
+## Web Testing
 
-Project objective: To practice on how to create, execute, and maintain automated UI tests using Python.
+A training project focused on automated UI testing of the Phonebook web application.
 
-Application under test: https://telranedu.web.app
+## Project Objective
 
-Technologies used:
--Python — programming language
--Selenium WebDriver — browser automation
--pytest — testing framework
--Google Chrome — browser for test execution
--Git / GitHub — version control system
+To practice creating, executing, and maintaining automated UI tests using Python.
+
+## Application Under Test
+
+https://telranedu.pages.dev
+
+## Technologies Used
+
+- Python 3.12 — programming language
+- Selenium WebDriver — browser automation
+- pytest — testing framework
+- Google Chrome — browser for test execution
+- Allure — test reporting
+- Faker — test data generation
+- Git / GitHub — version control

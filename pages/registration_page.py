@@ -3,7 +3,6 @@ from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
-
 from pages.base_page import BasePage
 
 
@@ -24,13 +23,13 @@ class RegistrationPage(BasePage):
     def fill_email_field(self, email):
         # self.driver.find_element(*self.EMAIL_INPUT).clear()
         # self.driver.find_element(*self.EMAIL_INPUT).send_keys(email)
-        self.fill(self.EMAIL_INPUT,email)
+        self.fill(self.EMAIL_INPUT, email)
 
 
     def fill_password_field(self, password):
         # self.driver.find_element(*self.PASSWORD_INPUT).clear()
         # self.driver.find_element(*self.PASSWORD_INPUT).send_keys(password)
-        self.fill(self.PASSWORD_INPUT,password)
+        self.fill(self.PASSWORD_INPUT, password)
 
     def click_on_registration_button(self):
         # self.driver.find_element(*self.BUTTON_REGISTRATION).click()

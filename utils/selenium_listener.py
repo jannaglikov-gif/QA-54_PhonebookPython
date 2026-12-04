@@ -1,5 +1,7 @@
 import logging
 from selenium.webdriver.support.abstract_event_listener import AbstractEventListener
+
+
 class EventSeleniumListener(AbstractEventListener):
     logger = logging.getLogger(__name__)
 

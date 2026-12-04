@@ -1,9 +1,7 @@
 import logging
 import random
-
 import pytest
 from faker import Faker
-
 from data.contact_dataset import INVALID_CONTACT_FIELDS
 from data.contact_dataset import INVALID_NAME_FIELDS
 from data.contact_dataset import INVALID_LAST_NAME_FIELDS
@@ -14,17 +12,18 @@ from pages.add_contact_page import ContactPage
 fake = Faker()
 logger = logging.getLogger(__name__)
 
+
 @pytest.mark.parametrize(
     "phone",
     [
-        fake.numerify("05#########"),
-        fake.numerify("05#########"),
+        fake.numerify("05########"),
+        fake.numerify("05########"),
     ]
 )
 def test_add_contact_success(authenticated, phone):
-    logger.info(f"test_add_contact_success")
+    logger.info("test_add_contact_success")
     contact_page = ContactPage(authenticated)
-    random_suffix = random.randint(10000,1000000)
+    random_suffix = random.randint(10000, 1000000)
 
     contact = Contact(
         name=fake.first_name(),
@@ -53,22 +52,22 @@ def test_add_contact_success(authenticated, phone):
 @pytest.mark.parametrize(
     "phone",
     [
-        fake.numerify("05#########"),
+        fake.numerify("05########"),
     ]
 )
 def test_add_contact_success_all_req_fields(authenticated, phone):
     contact_page = ContactPage(authenticated)
-    random_suffix = random.randint(10000,1000000)
+    # random_suffix = random.randint(10000,1000000)
 
     contact = Contact(
         name=fake.first_name(),
         last_name=fake.last_name(),
         # phone=f"05435{random_suffix}",
-        # phone=fake.numerify("05#########"),
+        # phone=fake.numerify("05########"),
         phone=phone,
         email=fake.email(),
         address=fake.street_address(),
-        description = ""
+        description=""
 
         # "Kristina",
         # "Test",
@@ -119,7 +118,7 @@ def test_add_contact_invalid_fields_negative(
     contact_data = {
         "name": fake.first_name(),
         "last_name": fake.last_name(),
-        "phone": fake.numerify("05#########"),
+        "phone": fake.numerify("05########"),
         "email": f"test_{random_suffix}@gm.com",
         "address": fake.street_address(),
         "description": fake.sentence(nb_words=2)
@@ -151,7 +150,7 @@ def test_add_contact_name_validation(
     contact_data = {
         "name": name,
         "last_name": fake.last_name(),
-        "phone": fake.numerify("05#########"),
+        "phone": fake.numerify("05########"),
         "email": f"test_{random_suffix}@gm.com",
         "address": fake.street_address(),
         "description": fake.sentence(nb_words=2)
@@ -180,7 +179,7 @@ def test_add_contact_last_name_validation(
     contact_data = {
         "name": fake.first_name(),
         "last_name": last_name,
-        "phone": fake.numerify("05#########"),
+        "phone": fake.numerify("05########"),
         "email": f"test_{random_suffix}@gm.com",
         "address": fake.street_address(),
         "description": fake.sentence(nb_words=2)
@@ -209,7 +208,7 @@ def test_add_contact_address_validation(
     contact_data = {
         "name": fake.first_name(),
         "last_name": fake.last_name(),
-        "phone": fake.numerify("05#########"),
+        "phone": fake.numerify("05########"),
         "email": f"test_{random_suffix}@gm.com",
         "address": address,
         "description": fake.sentence(nb_words=2)

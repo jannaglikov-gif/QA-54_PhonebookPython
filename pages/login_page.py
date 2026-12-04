@@ -3,16 +3,15 @@ from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
-
 from pages.base_page import BasePage
 
 logger = logging.getLogger(__name__)
+
 
 class LoginPage(BasePage):
     LOGIN_LINK = (By.CSS_SELECTOR, "a[href='/login']")
     EMAIL_INPUT = (By.CSS_SELECTOR, "input[name='email']")
     PASSWORD_INPUT = (By.CSS_SELECTOR, "input[name='password']")
-    #BUTTON_LOGIN = (By.CSS_SELECTOR, "button[name='login']")
     BUTTON_LOGIN = (By.CSS_SELECTOR, "button[name='login']")
     SIGN_OUT_BUTTON = (By.XPATH, "//*[text()='Sign Out']")
 
@@ -28,12 +27,12 @@ class LoginPage(BasePage):
     def fill_email_field(self, email):
         # self.driver.find_element(*self.EMAIL_INPUT).clear()
         # self.driver.find_element(*self.EMAIL_INPUT).send_keys(email)
-        self.fill(self.EMAIL_INPUT,email)
+        self.fill(self.EMAIL_INPUT, email)
 
     def fill_password_field(self, password):
         # self.driver.find_element(*self.PASSWORD_INPUT).clear()
         # self.driver.find_element(*self.PASSWORD_INPUT).send_keys(password)
-        self.fill(self.PASSWORD_INPUT,password)
+        self.fill(self.PASSWORD_INPUT, password)
 
     def click_on_login_button(self):
         # self.driver.find_element(*self.BUTTON_LOGIN).click()

@@ -3,7 +3,7 @@ from datetime import datetime
 from pathlib import Path
 
 
-# #DEBUG -> INFO -> WARNING -> ERROR -> CRITICAL
+# DEBUG -> INFO -> WARNING -> ERROR -> CRITICAL
 def configure_logger():
     logs_dir = Path(__file__).resolve().parents[1] / "logs"
     logs_dir.mkdir(exist_ok=True)

@@ -12,9 +12,9 @@ logger = logging.getLogger(__name__)
 
 def create_contact():
     return Contact(
-        name = fake.first_name(),
-        last_name = fake.last_name(),
-        phone=fake.numerify("05#########"),
+        name=fake.first_name(),
+        last_name=fake.last_name(),
+        phone=fake.numerify("05########"),
         email=fake.email(),
         address=fake.street_address(),
         description=fake.sentence(nb_words=2))
@@ -59,9 +59,9 @@ def test_edit_contact_phone_field(authenticated):
 
     contact = create_contact()
     contact_page.create_contact_steps(contact)
-    new_phone = fake.numerify(text="050########")
+    new_phone = fake.numerify(text="050#######")
 
-    logger.debug(f"Old phone number: {new_phone}")
+    logger.debug(f"Old phone number: {contact.phone}")
     logger.debug(f"New phone number: {new_phone}")
 
     contacts_page.open_contact_details_card(contact.phone)

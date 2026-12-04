@@ -1,12 +1,11 @@
-from itertools import count
 import logging
-
 from pages.contacts_page import ContactsPage
 
 logger = logging.getLogger(__name__)
 
+
 def test_remove_contact(ensure_min_contacts):
-    logger.info(f"test_remove_contact")
+    logger.info("test_remove_contact")
     contacts_page = ContactsPage(ensure_min_contacts)
 
     contacts_page.open_contacts_list()
